@@ -1,0 +1,2 @@
+package fi.lgremote;
+public final class Nec {public static int[] encode(int cmd){if(cmd<0||cmd>255)throw new IllegalArgumentException();int[] p=new int[67];p[0]=9000;p[1]=4500;int[] bytes={4,251,cmd,cmd^255};int j=2;for(int b:bytes)for(int i=0;i<8;i++){p[j++]=560;p[j++]=(b&(1<<i))!=0?1690:560;}p[j]=560;return p;}}
